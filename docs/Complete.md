@@ -40,9 +40,6 @@ ML platform teams spend **45+ minutes per incident** manually:
 ---
 
 ## 🏗️ **Architecture**
-
-![graph.png](../images/graph.png)
-
 ```mermaid
 graph TB
     subgraph "Event Sources"
@@ -86,14 +83,6 @@ graph TB
 ```
 
 ### **Workflow State Machine**
-![workflow_state_machine_1.png](../images/workflow_state_machine_1.png)
-
-![workflow_state_machine_2.png](../images/workflow_state_machine_2.png)
-
-![workflow_state_machine_3.png](../images/workflow_state_machine_3.png)
-
-![workflow_state_machine_4.png](../images/workflow_state_machine_4.png)
-
 ```mermaid
 stateDiagram-v2
     [*] --> AnalyzeLogs

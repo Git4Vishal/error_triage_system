@@ -5,7 +5,6 @@
 ### High-Level Component View
 
 **Note**: This system has been generalized from a Vertex AI pipeline-specific monitor to a universal GCP error triage system supporting Cloud Run, Cloud Functions, GKE, Vertex AI, and more.
-![high_level_component_view.png](../images/high_level_component_view.png)
 ```mermaid
 C4Context
     title System Context Diagram - GCP Error Triage System
@@ -26,8 +25,6 @@ C4Context
 ```
 
 ### Component Diagram
-![component_diagram.png](../images/component_diagram.png)
-
 ```mermaid
 C4Component
     title Component Diagram - GCP Error Triage System
@@ -60,8 +57,6 @@ C4Component
 ## Data Flow
 
 ### Sequence Diagram - Auto-Fix Flow
-![auto_fix_flow.png](../images/auto_fix_flow.png)
-
 ```mermaid
 sequenceDiagram
     participant GCP as GCP Service
@@ -101,8 +96,6 @@ sequenceDiagram
 ```
 
 ### Sequence Diagram - Manual Escalation Flow
-![manual_escalation_flow.png](../images/manual_escalation_flow.png)
-
 ```mermaid
 sequenceDiagram
     participant WF as Workflow
@@ -131,14 +124,6 @@ sequenceDiagram
 ## State Machine
 
 ### Workflow State Transitions
-![workflow_state_machine_1.png](../images/workflow_state_machine_1.png)
-
-![workflow_state_machine_2.png](../images/workflow_state_machine_2.png)
-
-![workflow_state_machine_3.png](../images/workflow_state_machine_3.png)
-
-![workflow_state_machine_4.png](../images/workflow_state_machine_4.png)
-
 ```mermaid
 stateDiagram-v2
     [*] --> Initializing: create_initial_state()
@@ -272,8 +257,6 @@ ERROR_CATEGORIES = {
 Infrastructure is managed with Terraform using a modular structure. See the [Terraform README](../deploy/terraform/README.md) for complete deployment details.
 
 ### GCP Deployment Diagram
-![gcp_deployment.png](../images/gcp_deployment.png)
-
 ```mermaid
 graph TB
     subgraph "Event Ingestion"
@@ -315,8 +298,6 @@ graph TB
 ```
 
 ### Network Architecture
-![network_architecture.png](../images/network_architecture.png)
-
 ```mermaid
 graph TB
     subgraph "GCP Services (Multi-Region)"
@@ -425,8 +406,6 @@ BigQuery:
 ## Security Architecture
 
 ### Authentication & Authorization
-![authentication.png](../images/authentication.png)
-
 ```mermaid
 graph TB
     subgraph "Identity"
@@ -497,8 +476,6 @@ graph TB
 ```
 
 ### Data Protection
-![data_protection.png](../images/data_protection.png)
-
 ```mermaid
 graph TB
     subgraph "Data Sources (Encrypted at Rest)"
