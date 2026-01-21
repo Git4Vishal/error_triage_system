@@ -1,0 +1,37 @@
+# ============================================================================
+# Terraform Variables Example
+# Copy this file to terraform.tfvars and fill in your values
+# ============================================================================
+
+# Required Variables
+project_id  = "your-gcp-project-id"
+environment = "dev" # dev, stg, or prod
+db_password = "your-secure-database-password-min-16-chars"
+
+# Optional: Location & Networking
+region = "us-central1"
+# vpc_network_id     = "projects/your-project/global/networks/your-vpc"
+# vpc_connector_name = "your-vpc-connector"
+
+# Optional: Database Configuration
+db_tier         = "db-f1-micro" # For production: db-n1-standard-2 or higher
+db_disk_size_gb = 20
+
+# Optional: AI Model Configuration
+gemini_model    = "gemini-2.0-flash-exp"
+embedding_model = "text-embedding-004"
+temperature     = "0.0"
+
+# Optional: Monitoring & Alerting
+enable_monitoring_alerts     = true
+alert_error_rate_threshold   = 5
+alert_latency_threshold_ms   = 30000
+# notification_channels = ["projects/your-project/notificationChannels/123456"]
+
+# Optional: Logging Configuration
+enable_log_exclusions       = true
+enable_bigquery_log_export = false
+# log_filter = "your custom log filter"
+
+# Optional: Integration Configuration
+# slack_webhook_url = "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
