@@ -15,7 +15,7 @@ Multi-agent LLM system that monitors **any GCP service** (Cloud Run, Cloud Funct
 
 ```mermaid
 flowchart TD
-    A[GCP Applications<br/>Cloud Run | Cloud Functions | GKE | Vertex AI | ...]
+    A[GCP Applications<br/>Cloud Run, Cloud Functions, GKE, Vertex AI, etc.]
     B[Cloud Logging<br/>Central log storage]
     C[Pub/Sub Topic<br/>error-triage-events]
     D[LangGraph Workflow<br/>Cloud Function]
