@@ -13,50 +13,32 @@ Multi-agent LLM system that monitors **any GCP service** (Cloud Run, Cloud Funct
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│                 GCP Applications                             │
-│     Cloud Run | Cloud Functions | GKE | Vertex AI | ...      │
-└──────────────────────┬───────────────────────────────────────┘
-                       │ Logs (ERROR/CRITICAL)
-                       ▼
-┌──────────────────────────────────────────────────────────────┐
-│                   Cloud Logging                              │
-│                  (Central log storage)                       │
-└──────────────────────┬───────────────────────────────────────┘
-                       │
-                       │ Log Router + Filter
-                       ▼
-┌──────────────────────────────────────────────────────────────┐
-│                   Pub/Sub Topic                              │
-│              (error-triage-events)                           │
-└──────────────────────┬───────────────────────────────────────┘
-                       │ Triggers
-                       ▼
-┌──────────────────────────────────────────────────────────────┐
-│              LangGraph Workflow (Cloud Function)             │
-├──────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    │
-│  │ Log Analyzer │───▶│  Knowledge   │───▶│ Remediation  │    │
-│  │    Agent     │    │  Retrieval   │    │    Agent     │    │
-│  │   (Gemini)   │    │ Agent (RAG)  │    │  (GCP APIs)  │    │
-│  └──────────────┘    └──────────────┘    └──────┬───────┘    │
-│                                                  │           │
-│                                        Auto-fix? │           │
-│                                                  │           │
-│                                        ┌─────────▼────────┐  │
-│                                        │   Notification   │  │
-│                                        │      Agent       │  │
-│                                        │     (Slack)      │  │
-│                                        └──────────────────┘  │
-└──────────────────────────────────────────────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────────────────────┐
-│              Results Stored in BigQuery                      │
-│         Alert Sent to Slack (if manual intervention)         │
-└──────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    A[GCP Applications<br/>Cloud Run | Cloud Functions | GKE | Vertex AI | ...]
+    B[Cloud Logging<br/>Central log storage]
+    C[Pub/Sub Topic<br/>error-triage-events]
+    D[LangGraph Workflow<br/>Cloud Function]
+    E[Log Analyzer Agent<br/>Gemini]
+    F[Knowledge Retrieval Agent<br/>RAG]
+    G[Remediation Agent<br/>GCP APIs]
+    H[Notification Agent<br/>Slack]
+    I[Results Stored in BigQuery<br/>Alert Sent to Slack if manual intervention]
+
+    A -->|Logs ERROR/CRITICAL| B
+    B -->|Log Router + Filter| C
+    C -->|Triggers| D
+    D --> E
+    E --> F
+    F --> G
+    G -->|Auto-fix?| H
+    D --> I
+
+    style D fill:#e1f5ff,stroke:#0288d1
+    style E fill:#fff3e0,stroke:#f57c00
+    style F fill:#fff3e0,stroke:#f57c00
+    style G fill:#fff3e0,stroke:#f57c00
+    style H fill:#fff3e0,stroke:#f57c00
 ```
 
 ## Key Features
